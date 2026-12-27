@@ -16,7 +16,7 @@ In the practice picture the camera image is blacked out, so only the skeleton sh
 
 ## Play
 
-**In the browser:** open <https://agungpmbd.github.io/potter-run/> in Google Chrome on a laptop with a webcam and allow the camera. Nothing has to be installed. The first visit downloads a few dozen megabytes. The camera has not been tried on phones yet.
+**In the browser:** open <https://agungpmbd.github.io/potter-run/> in Google Chrome on a laptop with a webcam and allow the camera. Nothing has to be installed. The first visit downloads about 20 megabytes. The camera has not been tried on phones yet.
 
 **On your own laptop**, also without internet, you need a laptop with a webcam, Google Chrome and [Node.js](https://nodejs.org) 18 or newer. Get the game with
 
