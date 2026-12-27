@@ -4,6 +4,16 @@ A 3D wizard runner for small children, played with the whole body in front of a 
 
 Everything on screen and everything Kak Sihir, the big-brother wizard, says is in Indonesian. Code and documents are in English.
 
+![The start screen: a small wizard on a red carpet, with the dragon flying behind him](docs/screenshots/start.jpg)
+
+| | |
+| --- | --- |
+| ![The practice list beside the camera picture, which reports a jump](docs/screenshots/practice.jpg) Practising the movements | ![A magic net across the corridor and the cue Menunduk](docs/screenshots/duck.jpg) Ducking under a magic net |
+| ![The dragon breathes fire along the middle lane of a bridge](docs/screenshots/dragon.jpg) Dodging the dragon's fire | ![A round shield of light throws the fire back in the library](docs/screenshots/protego.jpg) Protego throws it back |
+| ![The wizard flies over the bridge on a broom, along a trail of stars](docs/screenshots/broom.jpg) Flying the broom | ![Two wizards cheer in front of the castle under fireworks](docs/screenshots/hogwarts.jpg) Two players reach Hogwarts |
+
+In the practice picture the camera image is blacked out, so only the skeleton shows.
+
 ## Play
 
 You need a laptop with a webcam, Google Chrome and [Node.js](https://nodejs.org) 18 or newer. Get the game with
