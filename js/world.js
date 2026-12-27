@@ -295,15 +295,15 @@ function gateChunk() {
   return b.build();
 }
 
-// Hogwarts, at the end of the run. The model comes from Blender (tools/build_castle.py): the gate
+// The castle at the end of the run. The model comes from Blender (tools/build_castle.py): the gate
 // stands at x = 0, z = 0 and the lawn begins at z = 9.5. Must be loaded before the World is made.
-let hogwarts;
+let castle;
 export async function loadCastle() {
-  hogwarts = (await new GLTFLoader().loadAsync('assets/models/hogwarts.glb')).scene;
+  castle = (await new GLTFLoader().loadAsync('assets/models/castle.glb')).scene;
 }
 
 function castleFront() {
-  const group = hogwarts.clone();
+  const group = castle.clone();
   group.traverse((m) => {
     if (!m.isMesh) return;
     m.frustumCulled = false; // the curved world moves it away from where three.js expects it
@@ -315,7 +315,7 @@ function castleFront() {
     };
     m.castShadow = m.receiveShadow = true;
   });
-  // What moves or glows: flags, house banners, torches and light around the windows
+  // What moves or glows: flags, banners, torches and light around the windows
   const b = new Builder(64);
   const flag = (x, y, z, color, size = 1) => {
     b.add(cyl(0.08, 0.1, 3.4 * size, 5), PAL.gold, { at: [x, y + 1.7 * size, z] });
@@ -326,7 +326,7 @@ function castleFront() {
   flag(18.5, 34.0, -3.5, PAL.emerald);
   flag(-29.6, 9.4, 6.6, PAL.gold, 0.8);
   b.mirrored((side) => {
-    // House banners beside the gate, facing the road
+    // Banners beside the gate, facing the road
     const cloth = (w, h) => { const s = new THREE.Shape(); s.moveTo(-w, 0); s.lineTo(-w, -h); s.lineTo(0, -h - w); s.lineTo(w, -h); s.lineTo(w, 0); s.closePath(); return s; };
     const sway = (v) => [Math.max(0, 10 - v.y) * 0.016, side + v.y * 0.6, 0];
     b.add(extrude(cloth(0.62, 4.1), 0.05), PAL.gold, { at: [5.6, 10, 1.05], sway, jitter: 0.02 });
@@ -344,7 +344,7 @@ function castleFront() {
 
 // The same castle far away on its hill, painted in the colours of the night
 function castleFar() {
-  const group = hogwarts.clone(), hill = new Builder(32);
+  const group = castle.clone(), hill = new Builder(32);
   hill.add(cyl(25, 74, 46, 9), 0x26336f, { at: [0, -28, -10], jitter: 0.08 }); // wide enough to carry the whole lawn
   const paint = (color) => { const m = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, color, transparent: true }); m.defines = { NO_BEND: '' }; return m; };
   const wall = paint(0x7c80c4), light = paint(new THREE.Color(1.3, 1.15, 0.9)), ground = paint(0xffffff);
@@ -357,7 +357,7 @@ function castleFar() {
 }
 
 export const ZONES = [
-  { id: 'hall', name: 'Aula Besar', fog: 0x1b1f4a, sky: [0x0b1033, 0x343a80], hemi: 0x9aa4ff, make: hallChunk, length: 9 },
+  { id: 'hall', name: 'Lorong Seribu Lilin', fog: 0x1b1f4a, sky: [0x0b1033, 0x343a80], hemi: 0x9aa4ff, make: hallChunk, length: 9 },
   { id: 'bridge', name: 'Jembatan Bintang', fog: 0x2a3f8a, sky: [0x101a52, 0x5470c8], hemi: 0xa8c0ff, make: bridgeChunk, length: 8 },
   { id: 'library', name: 'Perpustakaan Berbisik', fog: 0x3a2233, sky: [0x1a1230, 0x5a3550], hemi: 0xffd0a8, make: libraryChunk, length: 8 },
 ];

@@ -7,8 +7,8 @@ import { makeBroom } from './props.js';
 import { Builder, PAL, box, chamferBox, cone, cyl, ico, lathe, taperTube, torus } from './build.js';
 
 export const OUTFITS = [
-  { model: 'assets/models/wizard.glb', robe: 0x23285a, lining: 0xa81c30, scarf: [0xb01f33, 0xf0b13c], scale: 1, spell: 0xffc65a },
-  { robe: 0x1b3d3a, lining: 0xd9982e, scarf: [0x1f9e6e, 0xf3e3bd], hair: 0x8a4a22, scale: 1.14, spell: 0x5dffbe },
+  { model: 'assets/models/wizard.glb', robe: 0x23285a, lining: 0x7a4bb5, scarf: [0x1fa0b4, 0x35b9c8], scale: 1, spell: 0xffc65a },
+  { robe: 0x1b3d3a, lining: 0xd9982e, scarf: [0xe0703a, 0xee8a50], hair: 0x8a4a22, scale: 1.14, spell: 0x5dffbe },
 ];
 
 // Must be finished before the first Wizard is made.
@@ -98,12 +98,9 @@ function buildHead(outfit) {
     b.add(ico(0.062, 2), 0x2a7a52, { at: [k * 0.165, 0.015, -0.418], scale: [1, 1.15, 0.5], smooth: true, jitter: 0 });
     b.add(ico(0.038, 2), 0x14121c, { at: [k * 0.163, 0.015, -0.44], scale: [1, 1.15, 0.5], smooth: true, jitter: 0 });
     b.add(ico(0.017, 1), 0xffffff, { at: [k * 0.163 + 0.022, 0.045, -0.455], glow: 1.1, jitter: 0 });
-    b.add(torus(0.145, 0.018, 6, 20), 0x2a2433, { at: [k * 0.17, 0.02, -0.435], rot: [0, k * -0.16, 0], jitter: 0 });
-    b.add(taperTube([[k * 0.31, 0.03, -0.41], [k * 0.42, 0.04, -0.22], [k * 0.45, 0.03, -0.02]], [0.014, 0.014], 4, 5), 0x2a2433, { jitter: 0 });
     b.add(taperTube([[k * 0.08, 0.2, -0.43], [k * 0.17, 0.235, -0.4], [k * 0.27, 0.19, -0.36]], [0.02, 0.026, 0.012], 5, 6), outfit.hair);
     b.add(ico(0.07, 1), 0xf59a86, { at: [k * 0.27, -0.13, -0.345], scale: [1, 0.65, 0.3], smooth: true, jitter: 0 });
   }
-  b.add(box(0.07, 0.018, 0.018), 0x2a2433, { at: [0, 0.03, -0.455], jitter: 0 });
   b.add(ico(0.045, 2), 0xefa47c, { at: [0, -0.07, -0.445], smooth: true, jitter: 0 });
   b.add(taperTube([[-0.13, -0.17, -0.392], [-0.07, -0.215, -0.392], [0, -0.23, -0.39], [0.07, -0.215, -0.392], [0.13, -0.17, -0.392]], [0.008, 0.022, 0.008], 5, 8), 0x8a2a34, { jitter: 0 });
   // hair: a cap plus tousled tufts
@@ -122,11 +119,11 @@ function buildHead(outfit) {
 function buildTorso(o) {
   const torso = new Builder(3);
   torso.add(lathe([[0.42, -0.1], [0.4, 0.02], [0.33, 0.3], [0.27, 0.54], [0.15, 0.66], [0, 0.68]], 14), o.robe, { at: [0, 0.62, 0], scale: [1, 1, 0.8] });
-  torso.add(box(0.2, 0.62, 0.05), 0xf6efe2, { at: [0, 0.92, -0.235], rot: [0.13, 0, 0] });
-  torso.add(chamferBox(0.09, 0.5, 0.05, 0.02), o.scarf[0], { at: [0, 0.95, -0.27], rot: [0.13, 0, 0] });
+  torso.add(box(0.2, 0.42, 0.05), 0xf6efe2, { at: [0, 1.02, -0.222], rot: [0.13, 0, 0] });
+  for (const y of [0.92, 1, 1.08]) torso.add(ico(0.022, 1), PAL.gold, { at: [0, y, -0.265 + (y - 0.92) * 0.13] });
   torso.add(torus(0.355, 0.045, 5, 14), 0x5b3420, { at: [0, 0.74, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 0.8, 1] });
   torso.add(chamferBox(0.13, 0.11, 0.05, 0.02), PAL.gold, { at: [0, 0.74, -0.3] });
-  // scarf wrapped round the neck, in stripes
+  // knitted scarf wrapped round the neck, in two shades of one colour
   for (let i = 0; i < 12; i++) {
     torso.add(torus(0.23, 0.105, 7, 3, Math.PI / 6 + 0.02), o.scarf[i % 2], { at: [0, 1.25, 0], rot: [Math.PI / 2 + 0.1, 0, (i * Math.PI) / 6], jitter: 0.03 });
   }

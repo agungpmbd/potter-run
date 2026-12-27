@@ -255,7 +255,7 @@ export class MotionReader {
     return this.ducking && !was;
   }
 
-  // Protego: both arms crossed in front of the chest. It has to last for a moment, and the arms
+  // The mirror shield: both arms crossed in front of the chest. It has to last for a moment, and the arms
   // have to come apart before it counts again.
   readCross(m, dt) {
     const need = 0.14 / (this.sens.shield ?? 1);

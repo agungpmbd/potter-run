@@ -23,9 +23,7 @@
     "Waaah, tinggi sekali lompatnya!": "high-1.mp3",
     "Hehe, ups! Hampir kena! Tidak apa-apa, ayo lari lagi!": "stumble.mp3",
     "Wuuush! Naganya mundur!": "push.mp3",
-    "Lihat, itu Hogwarts! Sedikit lagi!": "near.mp3",
     "Aduh, naganya menangkap kita! Tidak apa-apa. Angkat kedua tangan, kita coba lagi!": "caught.mp3",
-    "Horeee! Kita berhasil sampai di Hogwarts!": "finish.mp3",
     "Angkat kedua tangan untuk main lagi!": "again.mp3",
     "Lari di tempat, supaya kita maju!": "start.mp3",
     "Ayunkan tanganmu! Keluarkan sihirnya!": "spell.mp3",
@@ -33,16 +31,16 @@
     "Awas kepala! Menunduk!": "duck-1.mp3",
     "Ayo, menunduk!": "duck-2.mp3",
     "Awas, api besar! Silangkan tanganmu!": "shield.mp3",
-    "Protego! Hebat! Apinya berbalik!": "protego.mp3",
     "Sapu terbang! Kepakkan tanganmu seperti burung!": "broom.mp3",
     "Kepak, kepak! Terbang lebih tinggi!": "flap.mp3",
     "Mendarat! Ayo, lari lagi!": "land.mp3",
     "Ayo, kita latihan gerakan dulu!": "practice.mp3",
-    "Silangkan tanganmu di depan dada! Ucapkan: Protego!": "cross.mp3",
     "Wuuush! Larimu kencang sekali!": "did-run.mp3",
     "Kanan, kiri! Lincah sekali!": "did-step.mp3",
-    "Protego! Perisaimu kuat sekali!": "did-shield.mp3",
-    "Latihan selesai! Sekarang siap jadi penyihir!": "ready.mp3"
+    "Latihan selesai! Sekarang siap jadi penyihir!": "ready.mp3",
+    "Silangkan tanganmu di depan dada! Ucapkan: Perisai Cermin!": "cross.mp3",
+    "Lihat, itu Kastil Awan! Sedikit lagi!": "near.mp3",
+    "Horeee! Kita berhasil sampai di Kastil Awan!": "finish.mp3"
   },
   "roar": "roar.mp3"
 }

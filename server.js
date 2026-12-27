@@ -1,4 +1,4 @@
-// Local web server for Potterrun. No dependencies: `node server.js [--open]`.
+// Local web server for Spellbound Dash. No dependencies: `node server.js [--open]`.
 //
 // It listens on this computer only (127.0.0.1), and its Content-Security-Policy
 // lets the page talk to nothing except itself and api.elevenlabs.io. That also
@@ -95,7 +95,7 @@ function openChrome() {
 
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
-    console.log(`Port ${PORT} is already in use, so Potterrun may already be running at ${URL_}`);
+    console.log(`Port ${PORT} is already in use, so Spellbound Dash may already be running at ${URL_}`);
     console.log(`If that is another program, start with a different port: PORT=4281 npm start`);
     process.exit(1);
   }
@@ -103,7 +103,7 @@ server.on('error', (err) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\n  Potterrun is ready at ${URL_}`);
+  console.log(`\n  Spellbound Dash is ready at ${URL_}`);
   console.log('  Leave this window open while you play. Press Control+C to stop.\n');
   if (process.argv.includes('--open')) openChrome();
 });

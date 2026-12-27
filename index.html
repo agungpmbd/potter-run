@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Potterrun</title>
+  <title>Spellbound Dash (suara: elevenlabs.io)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20v28l-10-7-10 7z' fill='%239c1a2c'/%3E%3Cpath d='M16 6l2.2 4.9 5.3.5-4 3.5 1.2 5.2-4.7-2.8-4.7 2.8 1.2-5.2-4-3.5 5.3-.5z' fill='%23f2bd4b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -17,7 +17,7 @@
 
     <!-- Start -->
     <form id="title" class="banner" hidden novalidate>
-      <h1>Potterrun</h1>
+      <h1>Spellbound Dash</h1>
       <p class="lead">Lari, lompat, dan ayunkan sihir di depan TV. Naganya sudah dekat!</p>
 
       <div class="field">
@@ -52,6 +52,7 @@
         <button type="button" id="keyboard" class="plain">Main dengan keyboard</button>
         <button type="button" id="open-settings" class="plain">Pengaturan untuk Ayah</button>
       </div>
+      <p class="credit">Suara Kak Sihir dibuat dengan <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p>
     </form>
 
     <!-- Getting ready in front of the camera -->
@@ -66,7 +67,7 @@
           <li data-step="duck"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><path class="thin" d="M24 2v9M19.5 7l4.5 4.5L28.5 7"/><g class="body"><circle cx="24" cy="20" r="5"/><path d="M24 27v8M24 29l-9 4M24 29l9 4M24 35l-10-1 1 11M24 35l10-1-1 11"/></g></svg><b>Nunduk / Jongkok</b><span>Turun, lalu berdiri lagi</span><i class="level" aria-hidden="true"></i></li>
           <li data-step="step"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><g class="body"><circle cx="24" cy="10" r="5"/><path d="M24 17v13M24 20l-6 7M24 20l6 7M24 30l-5 14M24 30l5 14"/></g><path class="thin left" d="M12 24H3M7 19.5L2.5 24 7 28.5"/><path class="thin right" d="M36 24h9M41 19.5l4.5 4.5-4.5 4.5"/></svg><b>Geser Kiri / Kanan</b><span>Ke dua sisi, satu-satu</span><i class="level" aria-hidden="true"></i></li>
           <li data-step="spell"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="12" r="5"/><path d="M19 19v12M19 22l-7 9M19 31l-5 14M19 31l5 14"/><path class="body" d="M19 22l13-7"/><path class="spark" d="M39 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><b>Tembak Sihir!</b><span>Ayunkan satu tangan ke depan atau ke atas</span><i class="level" aria-hidden="true"></i></li>
-          <li data-step="shield"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8" r="5"/><path d="M24 27v7M24 34l-6 11M24 34l6 11"/><path class="a" d="M16 18l-5 12 22-15"/><path class="b" d="M32 18l5 12-22-15"/></svg><b>Protego!</b><span>Silangkan tangan seperti huruf X</span><i class="level" aria-hidden="true"></i></li>
+          <li data-step="shield"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="8" r="5"/><path d="M24 27v7M24 34l-6 11M24 34l6 11"/><path class="a" d="M16 18l-5 12 22-15"/><path class="b" d="M32 18l5 12-22-15"/></svg><b>Perisai Cermin!</b><span>Silangkan tangan seperti huruf X</span><i class="level" aria-hidden="true"></i></li>
           <li data-step="hands"><svg class="fig" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><path d="M24 21v12M24 33l-5 12M24 33l5 12"/><g class="body"><path d="M24 23l-10-6-1-12M24 23l10-6 1-12"/></g></svg><b>Angkat kedua tangan!</b><span>Tinggi-tinggi, lalu kita mulai</span></li>
         </ol>
         <p id="ready-status" role="status"></p>
@@ -94,7 +95,7 @@
       <p id="still" role="status" hidden></p>
       <div class="cue" id="cue0" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path class="arrow" d="M16 2l13 14h-8v14H11V16H3z"/><path class="wave" d="M4 26.5L17.5 13l2.5 2.5L6.5 29zM23 1l2.2 6L31 9l-5.8 2.2L23 17l-2.2-5.8L15 9l5.8-2z"/><path class="cross" d="M7.5 2L16 10.5 24.5 2 30 7.5 21.5 16 30 24.5 24.5 30 16 21.5 7.5 30 2 24.5 10.5 16 2 7.5z"/><path class="wings" d="M16 13.5C13 7.5 7 5 1 6.5c.6 4.6 3 8 6.5 10-.8.2-1.5.2-2.3.1 2.5 4.6 6.5 7.4 10.8 9.4 4.3-2 8.3-4.8 10.8-9.4-.8.1-1.5.1-2.3-.1 3.5-2 5.9-5.4 6.5-10-6-1.5-12 1-15 7z"/></svg><b></b></div>
       <div class="cue" id="cue1" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path class="arrow" d="M16 2l13 14h-8v14H11V16H3z"/><path class="wave" d="M4 26.5L17.5 13l2.5 2.5L6.5 29zM23 1l2.2 6L31 9l-5.8 2.2L23 17l-2.2-5.8L15 9l5.8-2z"/><path class="cross" d="M7.5 2L16 10.5 24.5 2 30 7.5 21.5 16 30 24.5 24.5 30 16 21.5 7.5 30 2 24.5 10.5 16 2 7.5z"/><path class="wings" d="M16 13.5C13 7.5 7 5 1 6.5c.6 4.6 3 8 6.5 10-.8.2-1.5.2-2.3.1 2.5 4.6 6.5 7.4 10.8 9.4 4.3-2 8.3-4.8 10.8-9.4-.8.1-1.5.1-2.3-.1 3.5-2 5.9-5.4 6.5-10-6-1.5-12 1-15 7z"/></svg><b></b></div>
-      <div id="path" role="progressbar" aria-label="Jarak ke Hogwarts" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="path" role="progressbar" aria-label="Jarak ke Kastil Awan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <i></i>
         <svg class="boy" viewBox="0 0 40 40" aria-hidden="true">
           <g class="edge"><circle cx="20" cy="21" r="15"/><circle cx="4.8" cy="22.5" r="3.4"/><circle cx="35.2" cy="22.5" r="3.4"/><path d="M4.6 19C3 8 10 2 21 2.2 31 2.4 37 9 35.4 19z"/></g>
@@ -134,11 +135,11 @@
       <p id="over-text" class="lead"></p>
       <dl>
         <div class="big"><dt>Bintang</dt><dd id="r-stars"></dd></div>
-        <div><dt>Bola emas</dt><dd id="r-balls"></dd></div>
+        <div><dt>Permata Surya</dt><dd id="r-gems"></dd></div>
         <div><dt>Kena sihir</dt><dd id="r-smashed"></dd></div>
         <div><dt>Lompatan</dt><dd id="r-jumps"></dd></div>
         <div><dt>Menunduk</dt><dd id="r-ducks"></dd></div>
-        <div><dt>Protego</dt><dd id="r-blocks"></dd></div>
+        <div><dt>Perisai Cermin</dt><dd id="r-blocks"></dd></div>
         <div><dt>Meter</dt><dd id="r-metres"></dd></div>
       </dl>
       <p id="over-best" class="note"></p>
@@ -183,7 +184,7 @@
       <div>
         <h3>Permainan</h3>
         <label class="tick"><input type="checkbox" id="relaxed" aria-describedby="relaxed-note"><span><b>Mode Santai / Kebal (tanpa kalah)</b></span></label>
-        <p id="relaxed-note" class="note">Mati: ada 3 hati. Menabrak atau kena api mengurangi satu, dan kalau habis, naga menangkap. Nyala: tidak ada hati yang hilang, setiap lari sampai di Hogwarts.</p>
+        <p id="relaxed-note" class="note">Mati: ada 3 hati. Menabrak atau kena api mengurangi satu, dan kalau habis, naga menangkap. Nyala: tidak ada hati yang hilang, setiap lari sampai di Kastil Awan.</p>
         <label class="tick"><input type="checkbox" id="practice-first" aria-describedby="practice-note"><span><b>Latihan gerakan dulu sebelum mulai</b></span></label>
         <p id="practice-note" class="note">Nyala: enam gerakan dilatih dulu, lalu angkat kedua tangan. Mati: langsung angkat kedua tangan untuk mulai.</p>
         <fieldset class="choice">

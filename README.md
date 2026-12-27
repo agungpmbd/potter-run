@@ -1,6 +1,6 @@
-# Potterrun
+# Spellbound Dash
 
-A 3D wizard runner for small children, played with the whole body in front of a TV. The laptop's webcam watches the living room: running on the spot makes the wizard run, standing still makes him stop, jumping makes him jump, crouching makes him duck, stepping left or right changes lanes, swinging one arm casts a spell, crossing both arms raises a shield, and flapping them flies a broom. A pale dragon with broken chains follows close behind, and Hogwarts waits at the end.
+A 3D wizard runner for small children, played with the whole body in front of a TV. The laptop's webcam watches the living room: running on the spot makes the wizard run, standing still makes him stop, jumping makes him jump, crouching makes him duck, stepping left or right changes lanes, swinging one arm casts a spell, crossing both arms raises a shield, and flapping them flies a broom. A pale dragon with broken chains follows close behind, and Kastil Awan, a castle in the clouds, waits at the end.
 
 Everything on screen and everything Kak Sihir, the big-brother wizard, says is in Indonesian. Code and documents are in English.
 
@@ -9,30 +9,30 @@ Everything on screen and everything Kak Sihir, the big-brother wizard, says is i
 | | |
 | --- | --- |
 | ![The practice list beside the camera picture, which reports a jump](docs/screenshots/practice.jpg) Practising the movements | ![A magic net across the corridor and the cue Menunduk](docs/screenshots/duck.jpg) Ducking under a magic net |
-| ![The dragon breathes fire along the middle lane of a bridge](docs/screenshots/dragon.jpg) Dodging the dragon's fire | ![A round shield of light throws the fire back in the library](docs/screenshots/protego.jpg) Protego throws it back |
-| ![The wizard flies over the bridge on a broom, along a trail of stars](docs/screenshots/broom.jpg) Flying the broom | ![Two wizards cheer in front of the castle under fireworks](docs/screenshots/hogwarts.jpg) Two players reach Hogwarts |
+| ![The dragon breathes fire along the middle lane of a bridge](docs/screenshots/dragon.jpg) Dodging the dragon's fire | ![A round shield of light throws the fire back in the library](docs/screenshots/shield.jpg) The mirror shield throws it back |
+| ![The wizard flies over the bridge on a broom, along a trail of stars](docs/screenshots/broom.jpg) Flying the broom | ![Two wizards cheer in front of the castle under fireworks](docs/screenshots/castle.jpg) Two players reach the castle |
 
 In the practice picture the camera image is blacked out, so only the skeleton shows.
 
 ## Play
 
-**In the browser:** open <https://agungpmbd.github.io/potter-run/> in Google Chrome on a laptop with a webcam and allow the camera. Nothing has to be installed. The first visit downloads about 20 megabytes. The camera has not been tried on phones yet.
+**In the browser:** open <https://agungpmbd.github.io/spellbound-dash/> in Google Chrome on a laptop with a webcam and allow the camera. Nothing has to be installed. The first visit downloads about 20 megabytes. The camera has not been tried on phones yet.
 
 **On your own laptop**, also without internet, you need a laptop with a webcam, Google Chrome and [Node.js](https://nodejs.org) 18 or newer. Get the game with
 
 ```bash
-git clone https://github.com/agungpmbd/potter-run.git
+git clone https://github.com/agungpmbd/spellbound-dash.git
 ```
 
 There is nothing else to install or build, and the game works without internet.
 
-**On a Mac:** double-click the app **Potter-Run** on the Desktop. It starts the game without a Terminal window and opens it fullscreen on the TV, or on the Mac when no other screen is connected. Drag it to the Dock if you like. To make the app, the first time or after moving this folder, run
+**On a Mac:** double-click the app **Spellbound Dash** on the Desktop. It starts the game without a Terminal window and opens it fullscreen on the TV, or on the Mac when no other screen is connected. Drag it to the Dock if you like. To make the app, the first time or after moving this folder, run
 
 ```bash
 tools/launcher/build.sh
 ```
 
-`Start Potterrun.command` still works too, and shows what the server says in a Terminal window.
+`Start Spellbound Dash.command` still works too, and shows what the server says in a Terminal window.
 
 **On any computer:** open a terminal in this folder and run
 
@@ -42,7 +42,7 @@ npm start
 
 All of them start a small server on your own laptop and open Chrome at <http://localhost:4280>. If Chrome does not open, go to that address yourself. `npm start` opens an ordinary Chrome window and does not look for the TV.
 
-**To stop:** close the terminal window. The app leaves the server running in the background after the game window is closed, so the next start is instant. It only answers this laptop, and ends when the Mac is shut down or when you double-click `Stop Potter-Run.command`. The server's messages are in `logs/server.log`.
+**To stop:** close the terminal window. The app leaves the server running in the background after the game window is closed, so the next start is instant. It only answers this laptop, and ends when the Mac is shut down or when you double-click `Stop Spellbound Dash.command`. The server's messages are in `logs/server.log`.
 
 Then:
 
@@ -55,7 +55,7 @@ At the end of a run, at the castle or after the dragon has won, raising both han
 
 ### Practice before the run
 
-The list beside the camera picture goes through running, jumping, ducking, stepping to both sides, casting a spell and Protego. The current one is gold and shows with a stick figure what to do; the bar in it fills as the movement gets close. When the camera recognises it, a gold banner on the picture says so, for example *Gerakan Terdeteksi: Protego! (Tangan X)*, Kak Sihir cheers, and the next one comes.
+The list beside the camera picture goes through running, jumping, ducking, stepping to both sides, casting a spell and the mirror shield, **Perisai Cermin**. The current one is gold and shows with a stick figure what to do; the bar in it fills as the movement gets close. When the camera recognises it, a gold banner on the picture says so, for example *Gerakan Terdeteksi: Perisai Cermin! (Tangan X)*, Kak Sihir cheers, and the next one comes.
 
 - Nobody gets stuck. After 15 seconds in the picture without success the next movement comes, and the missed one is marked *nanti lagi*. It can still be made up for at the end.
 - Raised hands start the run only after the last movement. **Mulai sekarang** skips the rest at any time, **Ulangi Latihan** starts over.
@@ -80,11 +80,11 @@ With two players, the first name is the person on the **left** of the picture. L
 ## The game on the TV
 
 - With several screens connected, the game goes to the largest one that is not the Mac's own.
-- Connected the TV later? Click Potter-Run again. The game moves there and starts from the title screen. If it is already on the right screen, the click only brings it to the front.
+- Connected the TV later? Click Spellbound Dash again. The game moves there and starts from the title screen. If it is already on the right screen, the click only brings it to the front.
 - To leave fullscreen press `Control` `Command` `F`; to close the game press `Command` `Q`.
-- The game has a Chrome profile of its own, in `~/Library/Application Support/Potter-Run`, so it never touches your other windows and tabs. Chrome therefore asks for the camera once more, and settings and best score start fresh there. Delete that folder to reset them.
+- The game has a Chrome profile of its own, in `~/Library/Application Support/Spellbound Dash`, so it never touches your other windows and tabs. Chrome therefore asks for the camera once more, and settings and best score start fresh there. Delete that folder to reset them.
 - `logs/launcher.log` lists every screen found with its name, resolution and position, which one was chosen, and whether fullscreen worked.
-- Normally no permission is needed. Only if Chrome does not go fullscreen by itself, the launcher tries kiosk mode and explains once, in Indonesian, how to allow **Potter-Run** under System Settings, Privacy & Security, Accessibility. With that permission it presses `Control` `Command` `F` for you. Building the app again makes macOS forget the permission.
+- Normally no permission is needed. Only if Chrome does not go fullscreen by itself, the launcher tries kiosk mode and explains once, in Indonesian, how to allow **Spellbound Dash** under System Settings, Privacy & Security, Accessibility. With that permission it presses `Control` `Command` `F` for you. Building the app again makes macOS forget the permission.
 
 ## If moves are missed
 
@@ -118,12 +118,12 @@ The camera picture shows the three standing zones as dashed lines.
 - About 1.5 to 2 seconds before an obstacle a big banner shows **Lompat!**, **Menunduk!**, **Geser Kiri!** or **Geser Kanan!**, and Kak Sihir says it. A jump or a duck that comes a little early still counts.
 - Low obstacles (a cauldron, a floating trunk, embers, a fallen pillar) can be jumped or walked round. Tall stacks must be walked round, and a bookcase blocks two lanes. There is always a way past without a spell.
 - **Ducking:** fireballs float at head height over one lane, and a magic net hangs across all three. A bright edge, arrows pointing down and a glowing patch of floor show the gap. The wizard slides through and stays low as long as the child does, up to three seconds. Spells break these too.
-- **Protego:** every second attack of the dragon is a big one. The whole mirror glows red, the fire can be seen climbing up his chest, and **Silangkan Tangan!** appears about four seconds before the fire. Arms crossed like an X raise a wall of light, which throws the fire back at the dragon for eight stars. An early shield stays up until the fire is over. Without it, one lane is still free of fire. Used at other times, the shield lasts about two seconds, or six with the arms kept crossed, and then rests for two and a half.
+- **Perisai Cermin:** every second attack of the dragon is a big one. The whole mirror glows red, the fire can be seen climbing up his chest, and **Silangkan Tangan!** appears about four seconds before the fire. Arms crossed like an X raise a wall of light, which throws the fire back at the dragon for eight stars. An early shield stays up until the fire is over. Without it, one lane is still free of fire. Used at other times, the shield lasts about two seconds, or six with the arms kept crossed, and then rests for two and a half.
 - **Sapu terbang:** every 30 to 40 seconds of running the wizard climbs on a broom for about eight seconds. Up there nothing can hit him, and he never stops. Flapping both arms makes him rise and go faster, along a trail of extra stars. After landing the floor stays free for a moment.
 - **Spells:** swing one arm forward or up. A glowing star flies down the lane and breaks the first enchanted thing: everything that glows, such as crates, cauldrons, trunks and embers. That is worth three stars, embers five. Stone and bookcases stop it. Into the dragon's face, while he hovers in front, it is worth three. The ring on the left shows when the wand is ready again, after three seconds.
 - When lanes glow with arrows, the dragon is about to breathe fire along them, later in the run along two lanes or twice in a row. One lane is always safe, marked by stars.
-- 30 stars fill the bar, throw the dragon back and return a lost heart. The winged golden ball is worth five.
-- The gold mirror at the top shows how close the dragon is. On the last stretch he has given up: the mirror draws aside and shows Hogwarts ahead. The castle can also be seen from far away on every star bridge.
+- 30 stars fill the bar, throw the dragon back and return a lost heart. Permata Surya, a glowing sun gem that drifts from lane to lane, is worth five.
+- The gold mirror at the top shows how close the dragon is. On the last stretch he has given up: the mirror draws aside and shows the castle ahead. The castle can also be seen from far away on every star bridge.
 - If everyone leaves the picture the game waits, and carries on when someone returns.
 - **Kecepatan** chooses between **Sedang** and **Cepat**.
 
@@ -136,7 +136,7 @@ Keyboard, also during camera play:
 | Jump | `Space` or `S` | `Space` | `S` |
 | Duck (hold to stay down) | `↓` or `X` | `↓` | `X` |
 | Cast a spell | `F`, `E` or `Enter` | `Enter` | `F` or `E` |
-| Protego (hold to keep it) | `Q` or `M` | `M` | `Q` |
+| Perisai Cermin (hold to keep it) | `Q` or `M` | `M` | `Q` |
 | Flap on the broom | hold the run key, or tap jump | the same | the same |
 
 ## Kak Sihir's voice
@@ -165,9 +165,9 @@ The built-in orchestra (celesta, glockenspiel, pizzicato, flute and horns, compo
 
 **Rekam ulang suara** and **Buat ulang musik** throw versions saved in the browser away and make new ones, which uses credits again. ElevenLabs Music needs a paid plan when used with a key; on a free one the game asks for a 30 second loop from Sound Effects instead.
 
-## The boy wizard, the dragon and Hogwarts
+## The boy wizard, the dragon and the castle
 
-All three are modelled by scripts: `tools/build_wizard.py`, `build_dragon.py` and `build_castle.py` make `wizard.glb`, `dragon.glb` and `hogwarts.glb` in `assets/models`, where a preview picture of each lies next to it. Change colours or shapes in the script and build it again with Blender, for example:
+All three are modelled by scripts: `tools/build_wizard.py`, `build_dragon.py` and `build_castle.py` make `wizard.glb`, `dragon.glb` and `castle.glb` in `assets/models`, where a preview picture of each lies next to it. Change colours or shapes in the script and build it again with Blender, for example:
 
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender --background --python tools/build_wizard.py
@@ -186,7 +186,7 @@ The version on GitHub Pages works the same way and does not ask for an ElevenLab
 | File | Purpose |
 | --- | --- |
 | `server.js` | Local web server, no dependencies |
-| `tools/launcher/` | `build.sh` makes `Potter-Run.app`; `start.sh` starts the server, `open.sh` and `screen.js` put the game on the TV |
+| `tools/launcher/` | `build.sh` makes `Spellbound Dash.app`; `start.sh` starts the server, `open.sh` and `screen.js` put the game on the TV |
 | `index.html`, `css/style.css` | Screens and their look |
 | `js/main.js` | Screens, settings, keyboard, frame loop |
 | `js/game.js` | Rules, course, dragon attacks, scoring, cameras |
@@ -195,7 +195,7 @@ The version on GitHub Pages works the same way and does not ask for an ElevenLab
 | `js/pose.js`, `js/pose-worker.js` | Webcam and MediaPipe Pose |
 | `js/no-logging.js` | Keeps MediaPipe from reporting to Google |
 | `js/world.js`, `props.js`, `wizard.js`, `dragon.js`, `particles.js` | 3D models |
-| `assets/models/`, `tools/build_*.py`, `tools/blender_kit.py` | The boy wizard, the dragon and Hogwarts, and the Blender scripts that make them |
+| `assets/models/`, `tools/build_*.py`, `tools/blender_kit.py` | The boy wizard, the dragon and the castle, and the Blender scripts that make them |
 | `assets/audio/`, `tools/generate-audio.mjs` | Recordings and music, and the script that makes missing ones |
 | `js/build.js`, `js/stage.js` | Low-poly toolkit; renderer, lights and mirror |
 | `js/audio.js` | Music, mixing and sound effects |
@@ -229,5 +229,6 @@ New to the code? The table above shows where things are. `js/motion.js` decides 
 The code, the 3D models and their scripts, and the orchestra music are under the [MIT licence](LICENSE). These parts are not:
 
 - `vendor/`: Three.js (MIT), MediaPipe and its pose models (Apache 2.0) and the Grenze fonts (SIL Open Font License) keep their own licences, which lie next to them.
-- `assets/audio/*.mp3`: made with ElevenLabs, whose terms apply to using them elsewhere.
-- Names and designs from Harry Potter, such as Hogwarts and Protego, belong to their owners. This is an unofficial fan project for playing at home, not connected with or approved by Warner Bros. or J.K. Rowling. The MIT licence gives no rights to them, so replace them before using the game for anything commercial.
+- `assets/audio/*.mp3`: made with [elevenlabs.io](https://elevenlabs.io) on its free plan. That plan allows no commercial use and asks for this credit wherever the recordings are published.
+
+The names, story and designs are the game's own and belong to no book, film or existing brand. They have not been checked by a lawyer. Do that, and clear the rights to the recordings, before using the game commercially.

@@ -1,4 +1,4 @@
-/* Potterrun's interface is a set of house banners hung over the 3D world:
+/* The interface of Spellbound Dash is a set of cloth banners hung over the 3D world:
    crimson cloth, gold trim, swallowtail ends. Emerald marks the one main action. */
 @font-face { font-family: "Grenze Gotisch"; src: url("../vendor/fonts/grenze-gotisch-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: block; unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Grenze Gotisch"; src: url("../vendor/fonts/grenze-gotisch-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: block; unicode-range: U+0100-02FF, U+1E00-1EFF; }
@@ -50,6 +50,9 @@ button:active:not(:disabled) { transform: translateY(2px); }
 .primary:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
 .small { background: var(--night-soft); border: 1px solid #6a78c4; white-space: nowrap; }
 .small:hover:not(:disabled) { background: #2c3a7c; }
+.credit { font-size: 1rem; color: #f3dcc0; }
+.credit a { color: inherit; text-underline-offset: 0.25em; }
+.credit a:hover { color: var(--gold); }
 .plain { background: none; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .plain:hover:not(:disabled) { color: var(--gold); text-decoration-thickness: 3px; }
 
@@ -362,6 +365,9 @@ dialog::backdrop { background: rgb(6 9 26 / 0.62); }
   #steps.all li[aria-current] { grid-template-columns: 4rem 1fr; padding-block: 0.4rem 0.8rem; }
   #steps.all li[aria-current] .fig { width: 4rem; height: 4rem; }
   #settings #check.live #check-view { width: 62%; }
+}
+@media (max-height: 660px) and (min-width: 861px) {
+  #title h1 { font-size: 2.8rem; } /* one line, so the whole banner fits */
 }
 @media (max-height: 480px) {
   .lesson { left: 0.5rem !important; margin-left: 0 !important; }

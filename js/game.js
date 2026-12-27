@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { uTime } from './build.js';
 import { Dragon, STANDS_AT } from './dragon.js';
 import { Particles } from './particles.js';
-import { OBSTACLES, PropPool, makeBolt, makeCueArrow, makeShield, makeStarMesh, makeWingedBall } from './props.js';
+import { OBSTACLES, PropPool, makeBolt, makeCueArrow, makeShield, makeStarMesh, makeSunGem } from './props.js';
 import { OUTFITS, Wizard } from './wizard.js';
 import { LANE, World, fitGoal, laneX } from './world.js';
 
@@ -37,7 +37,7 @@ const BURN = 1.7, AGAIN = 2.4; // seconds the dragon breathes fire, and seconds 
 const DUCK_TIME = 0.8, DUCK_LONGEST = 3; // seconds a duck lasts at least, and at most while he stays low
 const SHIELD_TIME = 2.2, SHIELD_LONGEST = 6, SHIELD_REST = 2.5;
 const BIG_FIRE = { flash: 1.4, warn: 2.2 }; // the mirror flashes first, then the dragon swoops over
-const PROTEGO_STARS = 8;
+const REFLECT_STARS = 8;
 const FLIGHT = 8, GLIDE = 3.4, CLIMB = 1.5; // seconds on the broom, height without flapping, and how much flapping adds
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -58,12 +58,12 @@ export class Game {
     this.arrows = [makeCueArrow(), makeCueArrow()];
     this.dragon = new Dragon();
     this.starMesh = makeStarMesh(120);
-    this.ball = makeWingedBall();
-    this.ball.visible = false;
+    this.gem = makeSunGem();
+    this.gem.visible = false;
     this.bolts = OUTFITS.map((o) => makeBolt(o.spell));
     this.shields = OUTFITS.map((o) => makeShield(o.spell));
     this.strips = [this.makeWarningStrip(), this.makeWarningStrip()];
-    stage.scene.add(...this.wizards.map((w) => w.root), ...this.arrows, this.dragon.root, this.starMesh, this.ball, ...this.bolts, ...this.shields, ...this.strips);
+    stage.scene.add(...this.wizards.map((w) => w.root), ...this.arrows, this.dragon.root, this.starMesh, this.gem, ...this.bolts, ...this.shields, ...this.strips);
     this.mode = 'title';
     this.t = 0;
     this.view = { k: 0 };
@@ -117,7 +117,7 @@ export class Game {
     this.stars = [];
     this.told = null;
     this.treasure = null;
-    this.ball.visible = false;
+    this.gem.visible = false;
     for (const m of [...this.strips, ...this.bolts, ...this.shields]) m.visible = false;
     this.particles.clear();
     this.dist = 0;
@@ -228,7 +228,7 @@ export class Game {
     for (let k = 0; k < 10; k++) this.particles.emit({ x: p.x + (Math.random() - 0.5) * 0.8, y: 0.12, z: 0.3, vx: (Math.random() - 0.5) * 3, vy: Math.random() * 1.2, vz: 1 + Math.random() * 2, color: 0xffe2a0, size: 0.09, life: 0.45, bright: 1 });
   }
 
-  // Protego. Returns true if the shield came up.
+  // The mirror shield. Returns true if the shield came up.
   shield(i) {
     const p = this.players[i];
     if (!p || p.absent || this.flight || p.shieldT > 0 || !(this.playing || this.mode === 'title')) return false;
@@ -557,7 +557,7 @@ export class Game {
         if (reach > 0.75) {
           for (const p of this.players) {
             if (!a.lanes.includes(p.lane) || Math.abs(p.x - laneX(p.lane)) >= 1.0 || a.burned.has(p.i)) continue;
-            if (p.shieldT > 0 && !a.blocked.has(p.i)) { a.blocked.add(p.i); this.protego(p); }
+            if (p.shieldT > 0 && !a.blocked.has(p.i)) { a.blocked.add(p.i); this.reflect(p); }
             if (p.safe <= 0 && !this.shielding(p.lane)) { a.burned.add(p.i); a.hit = true; this.bump(p); }
           }
           if (this.mode !== 'run') return;
@@ -578,7 +578,7 @@ export class Game {
       }
     }
     this.dragon.root.position.copy(pos);
-    this.dragon.root.visible = !(this.mode === 'over' && this.ending === 'castle'); // he does not come along to Hogwarts
+    this.dragon.root.visible = !(this.mode === 'over' && this.ending === 'castle'); // he does not come along to the castle
     this.dragon.root.rotation.set(0, yaw, 0);
     D.update(dt, { effort, jaw, fire, look, turn, rear, heat });
   }
@@ -587,16 +587,16 @@ export class Game {
   shielding(lane) { return this.players.find((p) => p.shieldT > 0 && p.lane === lane && Math.abs(p.x - laneX(lane)) < 1); }
 
   // The shield held against the fire
-  protego(p) {
+  reflect(p) {
     p.blocks++;
-    p.stars += PROTEGO_STARS;
+    p.stars += REFLECT_STARS;
     p.cheer = 0;
     this.gap = this.farthest;
     this.stage.shake = Math.max(this.stage.shake, 0.7);
     this.audio.deflect();
-    this.voice.say('protego', { player: p.i });
+    this.voice.say('reflect', { player: p.i });
     this.particles.burst(p.x, 1.5, -1.6, [OUTFITS[p.i].spell, 0xffffff, 0xffd24a], 36, 9, { life: 0.9, gravity: 2, stick: 0 });
-    this.fillWand(p, PROTEGO_STARS);
+    this.fillWand(p, REFLECT_STARS);
     this.hud();
   }
 
@@ -1055,23 +1055,23 @@ export class Game {
     this.starMesh.count = this.stars.length;
     this.starMesh.instanceMatrix.needsUpdate = true;
 
-    /* winged golden ball */
+    /* sun gem */
     if (this.mode === 'run' && !this.treasure && this.time > this.nextTreasure && !this.attack && !this.flight) {
       this.treasure = { d: this.dist + 62, lane: pick([0, 1, 2]), x: 0, t: 0 };
       this.treasure.x = laneX(this.treasure.lane);
     }
     const b = this.treasure;
-    this.ball.visible = Boolean(b);
+    this.gem.visible = Boolean(b);
     if (b) {
       b.t += dt;
       b.d += this.speed * dt * 0.42; // it flies away, just slowly enough to catch
       const rel = b.d - this.dist;
       if (rel > 16 && b.t % 2.4 < dt) b.lane = clamp(b.lane + pick([-1, 1]), 0, 2);
       b.x = damp(b.x, laneX(b.lane), 3, dt);
-      this.ball.position.set(b.x + Math.sin(b.t * 5) * 0.12, 1.35 + Math.sin(b.t * 3.4) * 0.25, -rel);
-      this.ball.rotation.y = Math.sin(b.t * 2) * 0.4;
-      this.ball.userData.wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * Math.sin(b.t * 34) * 0.75; });
-      if (Math.random() < 0.5) this.particles.emit({ x: this.ball.position.x, y: this.ball.position.y, z: -rel, color: 0xffd860, size: 0.05, life: 0.6, gravity: 1, bright: 1.7 });
+      this.gem.position.set(b.x + Math.sin(b.t * 5) * 0.12, 1.35 + Math.sin(b.t * 3.4) * 0.25, -rel);
+      this.gem.rotation.y = Math.sin(b.t * 2) * 0.4;
+      this.gem.userData.rays.rotation.z = b.t * 1.6;
+      if (Math.random() < 0.5) this.particles.emit({ x: this.gem.position.x, y: this.gem.position.y, z: -rel, color: 0xffd860, size: 0.05, life: 0.6, gravity: 1, bright: 1.7 });
       const catcher = this.playing && this.players.find((p) => Math.abs(rel) < 1.2 && Math.abs(p.x - b.x) < 1.6 && p.y < 2.2);
       if (catcher) {
         catcher.treasures++;
@@ -1189,7 +1189,7 @@ export class Game {
     const shift = this.mode === 'title' ? 1.55 : 0;
     const front = [new THREE.Vector3(shift + Math.sin(this.t * 0.3) * 0.25, 1.75, -5.4), new THREE.Vector3(shift, 1.85, 4)];
     if (this.mode === 'over' && this.ending === 'castle') {
-      // First all of Hogwarts, with the wizards running up to its gate. Then low and to one side: they
+      // First the whole castle, with the wizards running up to its gate. Then low and to one side: they
       // wave on the right, the great tower rises above them, and the banner hangs left.
       // On an upright phone the banner fills the top, so there they wave below it.
       const wide = this.arrivedT < 3, tall = camera.aspect < 0.8, k = 1 - Math.exp(-dt * (wide ? 1.5 : 1.3));
@@ -1225,7 +1225,7 @@ export class Game {
     mirrorCam.updateProjectionMatrix();
     mirrorCam.lookAt(px * 0.4 + 0.5 + this.lean * 0.4, 2.75 + this.lean * 2.1, 8);
     this.stage.warm.position.set(px, 4.6, -1.5);
-    // On the last stretch the dragon has given up. The mirror draws aside, and there is Hogwarts.
+    // On the last stretch the dragon has given up. The mirror draws aside, and there is the castle.
     this.stage.liftMirror(this.mode === 'run' && this.goal - this.dist < 88 && !this.attack ? 1 : 0, dt);
     this.stage.setMirrorDanger(this.attack ? 0.3 : clamp((0.55 - this.gap) * 2.2, 0, 1), this.t, alarm);
     this.world.sky.position.set(camera.position.x, 0, camera.position.z);

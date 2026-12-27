@@ -23,15 +23,15 @@ export const LINES = {
   shield: { level: 4, lines: ['[gasps] Awas, api besar! [excited] Silangkan tanganmu!'] },
   // Practice before the run: what to do, and what he says when it worked
   practice: { level: 2, lines: ['[excited] Ayo, kita latihan gerakan dulu!'] },
-  cross: { level: 2, lines: ['[excited] Silangkan tanganmu di depan dada! Ucapkan: Protego!'] },
+  cross: { level: 2, lines: ['[excited] Silangkan tanganmu di depan dada! Ucapkan: Perisai Cermin!'] },
   didRun: { level: 3, lines: ['[cheering] Wuuush! [excited] Larimu kencang sekali!'] },
   didJump: { level: 3, lines: ['[gasps] Waaah, tinggi sekali lompatnya! [laughs]'] },
   didDuck: { level: 3, lines: ['[happy] Pintar!'] },
   didStep: { level: 3, lines: ['[excited] Kanan, kiri! Lincah sekali!'] },
   didSpell: { level: 3, lines: ['[excited] Keren sekali sihirnya!'] },
-  didShield: { level: 3, lines: ['[cheering] Protego! [excited] Perisaimu kuat sekali!'] },
+  didShield: { level: 3, lines: ['[cheering] Perisai Cermin! [excited] Kuat sekali!'] },
   ready: { level: 3, lines: ['[cheering] Latihan selesai! [excited] Sekarang siap jadi penyihir!'] },
-  protego: { level: 3, lines: ['[cheering] Protego! [excited] Hebat, {n}! Apinya berbalik!'] },
+  reflect: { level: 3, lines: ['[cheering] Perisai Cermin! [excited] Hebat, {n}! Apinya berbalik!'] },
   broom: { level: 4, lines: ['[gasps] Sapu terbang! [excited] Kepakkan tanganmu seperti burung!'] },
   flap: { level: 2, lines: ['[excited] Kepak, kepak! Terbang lebih tinggi!'] },
   land: { level: 3, lines: ['[happy] Mendarat! [excited] Ayo, lari lagi!'] },
@@ -41,18 +41,18 @@ export const LINES = {
   high: { level: 1, lines: ['[gasps] Waaah, tinggi sekali lompatnya! [laughs]', '[happy] Pintar!', '[excited] Hebat, {n}!'] },
   stumble: { level: 3, lines: ['[laughs] Hehe, ups! Hampir kena! [warmly] Tidak apa-apa, [excited] ayo lari lagi!'] },
   push: { level: 3, lines: ['[excited] Wuuush! Naganya mundur! [laughs]'] },
-  near: { level: 3, lines: ['[gasps] Lihat, itu Hogwarts! [excited] Sedikit lagi!'] },
+  near: { level: 3, lines: ['[gasps] Lihat, itu Kastil Awan! [excited] Sedikit lagi!'] },
   away: { level: 4, lines: ['[curious] Lho, kamu di mana? [warmly] Ayo kembali ke depan kamera!'] },
   caught: { level: 4, lines: ['[laughs] Aduh, naganya menangkap kita! [warmly] Tidak apa-apa. [excited] Angkat kedua tangan, kita coba lagi!'] },
-  finish: { level: 4, lines: ['[cheering] Horeee! [excited] {n} berhasil sampai di Hogwarts!'] },
+  finish: { level: 4, lines: ['[cheering] Horeee! [excited] {n} berhasil sampai di Kastil Awan!'] },
   again: { level: 4, lines: ['[excited] Angkat kedua tangan untuk main lagi!'] },
 };
 // Said when nobody has recorded the line with this player's name.
 export const NAMELESS = {
   '[gasps] Awas ada naga api! [shouting] Ayo {n}, lari!': '[gasps] Awas ada naga api! [shouting] Ayo, lari!',
   '[excited] Hebat, {n}!': '[excited] Hebat!',
-  '[cheering] Protego! [excited] Hebat, {n}! Apinya berbalik!': '[cheering] Protego! [excited] Hebat! Apinya berbalik!',
-  '[cheering] Horeee! [excited] {n} berhasil sampai di Hogwarts!': '[cheering] Horeee! [excited] Kita berhasil sampai di Hogwarts!',
+  '[cheering] Perisai Cermin! [excited] Hebat, {n}! Apinya berbalik!': '[cheering] Perisai Cermin! [excited] Hebat! Apinya berbalik!',
+  '[cheering] Horeee! [excited] {n} berhasil sampai di Kastil Awan!': '[cheering] Horeee! [excited] Kita berhasil sampai di Kastil Awan!',
 };
 export const JOINT = ' dan ';
 

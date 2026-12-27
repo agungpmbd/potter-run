@@ -72,7 +72,7 @@ export async function speech(key, voiceId, text, recipe, signal) {
 
 /* ---------- music ---------- */
 
-const SCORE = 'Original whimsical orchestral music for a young wizard running through a magical castle. '
+const SCORE = 'Original whimsical orchestral fantasy music for a small wizard running through an enchanted castle in the clouds. '
   + 'Sparkling celesta and glockenspiel play a bright, catchy, dancing melody over bouncy pizzicato strings, playful flute and clarinet, and warm heroic French horns. '
   + 'Cheerful, adventurous, wondrous, bouncy 6/8 feel, major key. Never dark or scary.';
 
@@ -111,7 +111,7 @@ export async function effect(key, name) {
 class Store {
   open() {
     this.db ??= new Promise((resolve, reject) => {
-      const r = indexedDB.open('potterrun-voice', 2);
+      const r = indexedDB.open('spellbound-dash-voice', 2);
       r.onupgradeneeded = () => {
         // Version 1 held English recordings, which nothing can play any more.
         if (r.result.objectStoreNames.contains('clips')) r.result.deleteObjectStore('clips');

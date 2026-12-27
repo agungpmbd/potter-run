@@ -2,7 +2,7 @@
 //   const t = await import('/tests/autoplay.js'); t.play({ delay: 0.5 })
 import { plain } from '../js/lines.js';
 
-const { game, voice, audio } = globalThis.potterrun;
+const { game, voice, audio } = globalThis.spellbound;
 
 // Runs a whole game as fast as the computer can. The autopilot does what the cue says,
 // `delay` seconds after it appears, like a child who has to hear and understand it first.

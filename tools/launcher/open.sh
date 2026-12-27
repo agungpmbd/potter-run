@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Opens the game fullscreen on the TV, or on the Mac when no other screen is connected.
-# Used by start.sh and by "Start Potterrun.command". Writes logs/launcher.log.
+# Used by start.sh and by "Start Spellbound Dash.command". Writes logs/launcher.log.
 #
 # The game has a Chrome profile of its own. So it never touches other Chrome windows, and
 # Chrome obeys the options for position and fullscreen even while it is already in use.
@@ -9,7 +9,7 @@ cd "${0:A:h:h:h}" || exit 1
 export PATH="$PATH:/usr/sbin"
 port=${PORT:-$(sed -nE 's/^const PORT = .*\|\| ([0-9]+);.*/\1/p' server.js)}
 url="http://localhost:$port/"
-support="$HOME/Library/Application Support/Potter-Run"
+support="$HOME/Library/Application Support/Spellbound Dash"
 profile="$support/Chrome"
 log=logs/launcher.log
 mkdir -p logs "$profile"
@@ -18,7 +18,7 @@ mkdir -p logs "$profile"
 note() { print -r -- "$(date '+%Y-%m-%d %H:%M:%S')  $*" >> $log }
 screen() { osascript -l JavaScript "$here/screen.js" "$@" 2>>$log }
 
-until [[ "$(curl -s -m 1 --noproxy '*' "$url")" == *"<title>Potterrun</title>"* ]]; do
+until [[ "$(curl -s -m 1 --noproxy '*' "$url")" == *"<title>Spellbound Dash"* ]]; do
   (( SECONDS > 15 )) && { note "The server does not answer at $url"; exit 1 }
   sleep 0.2
 done
@@ -83,8 +83,8 @@ if [[ "$(screen trusted)" != true && ! -e "$support/accessibility-note-shown" ]]
   note "Showed the note about the Accessibility permission"
   osascript - >/dev/null 2>&1 <<'SCRIPT'
 tell me to activate
-set pesan to "Potter-Run belum bisa membuat layar penuh otomatis dengan cara biasa." & return & return & "Supaya bisa, buka Pengaturan Sistem > Privasi & Keamanan > Aksesibilitas, lalu nyalakan Potter-Run." & return & return & "Tanpa izin ini game tetap bisa dimainkan: tekan Control + Command + F di jendela game untuk layar penuh. Pesan ini hanya muncul sekali."
-set jawab to button returned of (display dialog pesan with title "Potter-Run" buttons {"Nanti", "Buka Pengaturan"} default button 2 with icon note)
+set pesan to "Spellbound Dash belum bisa membuat layar penuh otomatis dengan cara biasa." & return & return & "Supaya bisa, buka Pengaturan Sistem > Privasi & Keamanan > Aksesibilitas, lalu nyalakan Spellbound Dash." & return & return & "Tanpa izin ini game tetap bisa dimainkan: tekan Control + Command + F di jendela game untuk layar penuh. Pesan ini hanya muncul sekali."
+set jawab to button returned of (display dialog pesan with title "Spellbound Dash" buttons {"Nanti", "Buka Pengaturan"} default button 2 with icon note)
 if jawab is "Buka Pengaturan" then open location "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
 SCRIPT
 fi

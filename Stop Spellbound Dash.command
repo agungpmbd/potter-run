@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Double-click this file to stop the game's server that Potter-Run.app leaves running.
+# Double-click this file to stop the game's server that Spellbound Dash.app leaves running.
 cd "${0:A:h}" || exit 1
 export PATH="$PATH:/usr/sbin"
 port=${PORT:-$(sed -nE 's/^const PORT = .*\|\| ([0-9]+);.*/\1/p' server.js)}
@@ -14,7 +14,7 @@ for pid in $(lsof -nP -t -iTCP:$port -sTCP:LISTEN); do
   stopped=1
 done
 if (( stopped )); then
-  echo "Potter-Run is stopped. You can close this window."
+  echo "Spellbound Dash is stopped. You can close this window."
 else
-  echo "Potter-Run was not running. You can close this window."
+  echo "Spellbound Dash was not running. You can close this window."
 fi

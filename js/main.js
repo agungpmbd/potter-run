@@ -20,7 +20,7 @@ const AT_HOME = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
 /* ---------- saved settings ---------- */
 
-const STORE = 'potterrun.v1';
+const STORE = 'spellbound-dash.v1';
 const settings = {
   v: 5, name: '', name2: '', count: 1, pace: 'gentle', relaxed: false, practiceFirst: true, showMoves: false, musicSource: 'auto', key: '', keepKey: false, elevenVoice: '', systemVoice: '', camera: '', best: 0,
   sens: { jump: 1, duck: 1, step: 1, run: 1, spell: 1, shield: 1, flap: 1 }, music: 0.28, effects: 0.8, voice: 1,
@@ -269,7 +269,7 @@ async function startCamera() {
 // Raising both hands starts the game. Before that the six movements can be practised, or have to
 // be, depending on the settings. js/practice.js keeps the score.
 let practice = null;
-const SHOWN = { run: 'Lari di Tempat!', jump: 'Lompat!', duck: 'Nunduk / Jongkok!', left: 'Geser Kiri!', right: 'Geser Kanan!', spell: 'Tembak Sihir!', shield: 'Protego! (Tangan X)' };
+const SHOWN = { run: 'Lari di Tempat!', jump: 'Lompat!', duck: 'Nunduk / Jongkok!', left: 'Geser Kiri!', right: 'Geser Kanan!', spell: 'Tembak Sihir!', shield: 'Perisai Cermin! (Tangan X)' };
 const STEP_LINE = { run: 'start', jump: 'jump', duck: 'duck', step: 'right', spell: 'spell', shield: 'cross' };
 const DID_LINE = { run: 'didRun', jump: 'didJump', duck: 'didDuck', step: 'didStep', spell: 'didSpell', shield: 'didShield' };
 
@@ -677,14 +677,14 @@ game.events.over = (r) => {
   stage.mirror.visible = false;
   const who = joined(names());
   const [title, text] = {
-    castle: [`Horeee, ${who}!`, `${settings.count === 2 ? 'Kalian' : 'Kamu'} berhasil sampai di Hogwarts!`],
+    castle: [`Horeee, ${who}!`, `${settings.count === 2 ? 'Kalian' : 'Kamu'} berhasil sampai di Kastil Awan!`],
     caught: ['Aduh, naganya menangkap kita!', `Tidak apa-apa, ${who}. Ayo coba lagi!`],
     stopped: [`Hebat, ${who}!`, `${settings.count === 2 ? 'Kalian' : 'Kamu'} lari cepat sekali dari naga.`],
   }[r.ending];
   $('over-title').textContent = title;
   $('over-text').textContent = text;
   $('r-stars').textContent = r.stars;
-  $('r-balls').textContent = r.treasures;
+  $('r-gems').textContent = r.treasures;
   $('r-jumps').textContent = r.jumps;
   $('r-ducks').textContent = r.ducks;
   $('r-blocks').textContent = r.blocks;
@@ -861,5 +861,5 @@ gameSetup(); // two wizards may be saved from last time
 game.title();
 show('title');
 requestAnimationFrame(frame);
-// Handy in the console when tuning: potterrun.game, potterrun.tracker, potterrun.settings
-globalThis.potterrun = { game, stage, tracker, audio, voice, settings };
+// Handy in the console when tuning: spellbound.game, spellbound.tracker, spellbound.settings
+globalThis.spellbound = { game, stage, tracker, audio, voice, settings };

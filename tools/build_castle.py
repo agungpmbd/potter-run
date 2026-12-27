@@ -1,10 +1,10 @@
-# Builds the Hogwarts castle at the end of the run and exports assets/models/hogwarts.glb.
+# Builds the castle at the end of the run and exports assets/models/castle.glb.
 #
 #   /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
 #       --python tools/build_castle.py -- [folder for previews]
 #
 # The road comes from +z and runs through the gatehouse at x = 0, z = 0. Behind it stands the
-# great tower, to the left the Great Hall with the cloister court in front, to the right the
+# great tower, to the left the banquet hall with the cloister court in front, to the right the
 # wall and the round corner tower. Flags and light halos are added by js/world.js.
 import math
 import os
@@ -355,11 +355,11 @@ for name, (v, f, c) in parts.items():
     me.calc_loop_triangles()
     tris += len(me.loop_triangles)
     bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
-print('HOGWARTS', tris, 'triangles')
-export(os.path.join(MODELS, 'hogwarts.glb'), export_animations=False)
+print('CASTLE', tris, 'triangles')
+export(os.path.join(MODELS, 'castle.glb'), export_animations=False)
 
 if args:
-    previews(args[0], 'hogwarts', {
+    previews(args[0], 'castle', {
         'front': ((-4, 7, 62), (-3, 17, -8), (1200, 900), 32),
         'corner': ((44, 27, 58), (-3, 15, -9), (1200, 1000), 42),
         'gate': ((-2.7, 1.1, 27), (-2.7, 13.5, -10), (1280, 720), 20),

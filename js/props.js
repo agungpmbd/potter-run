@@ -232,26 +232,22 @@ export function makeStarMesh(count) {
   return mesh;
 }
 
-// A small golden ball with fluttering wings that drifts from lane to lane.
-export function makeWingedBall() {
-  const root = new THREE.Group();
-  const b = new Builder(5);
-  b.add(ico(0.27, 2), 0xffb92e, { glow: 1.15, jitter: 0.12 });
-  b.add(torus(0.275, 0.022, 4, 16), 0xfff0b0, { rot: [0.5, 0, 0], glow: 1.7 });
-  b.add(torus(0.275, 0.022, 4, 16), 0xfff0b0, { rot: [0.5, 1.4, 0], glow: 1.7 });
+// Permata Surya: a cut gem in the colours of the sun that drifts from lane to lane. Its rays
+// turn slowly in the plane that faces the player.
+export function makeSunGem() {
+  const root = new THREE.Group(), b = new Builder(5);
+  b.add(cone(0.34, 0.24, 8), 0xffd45a, { at: [0, 0.2, 0], glow: 1.35, jitter: 0.14 });
+  b.add(cyl(0.34, 0.34, 0.12, 8), 0xffb02e, { at: [0, 0.02, 0], glow: 1.15, jitter: 0.1 });
+  b.add(cone(0.34, 0.46, 8), 0xff8a2a, { at: [0, -0.27, 0], rot: [Math.PI, 0, 0], glow: 1.2, jitter: 0.14 });
   b.halo(0, 0, 0, 2.6, 0xffc040, 0.8);
-  root.add(b.build({ cast: false }));
-  root.userData.wings = [-1, 1].map((side) => {
-    const w = new Builder(9);
-    for (let i = 0; i < 5; i++) {
-      const l = 0.95 - i * 0.13;
-      w.add(taperTube([[0, 0, 0], [side * l * 0.5, 0.16 - i * 0.04, 0.05 + i * 0.05], [side * l, 0.1 - i * 0.07, 0.1 + i * 0.12]], [0.05, 0.07, 0.01], 4, 5), 0xfff3cc, { glow: 1.05, scale: [1, 0.5, 1] });
-    }
-    const g = w.build({ cast: false });
-    g.position.x = side * 0.2;
-    root.add(g);
-    return g;
-  });
+  const r = new Builder(9);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6, l = i % 2 ? 0.2 : 0.34, at = 0.58 + l / 2;
+    r.add(cone(0.06, l, 4), 0xfff0b0, { at: [Math.cos(a) * at, Math.sin(a) * at, 0], rot: [0, 0, a - Math.PI / 2], glow: 1.5, jitter: 0 });
+  }
+  const rays = r.build({ cast: false });
+  root.add(b.build({ cast: false }), rays);
+  root.userData.rays = rays;
   return root;
 }
 
@@ -266,7 +262,7 @@ export function makeBolt(color) {
   return g;
 }
 
-// Protego: a curved wall of light. It is as wide as one lane and stands in front of the wizard.
+// Perisai Cermin: a curved wall of light. It is as wide as one lane and stands in front of the wizard.
 export function makeShield(color) {
   const root = new THREE.Group(), light = (hex, opacity, extra) => new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, ...extra });
   const dome = (r, w, h) => new THREE.SphereGeometry(r, w, h, 0, Math.PI * 2, 0, 0.8).translate(0, -r * Math.cos(0.8), 0).rotateX(-Math.PI / 2);

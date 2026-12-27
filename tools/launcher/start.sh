@@ -1,5 +1,5 @@
 #!/bin/zsh
-# What Potter-Run.app does: starts the game's server unless it is running, waits until it
+# What Spellbound Dash.app does: starts the game's server unless it is running, waits until it
 # answers, and opens the game on the TV with open.sh. Whatever goes to stderr is shown in a dialog.
 cd "${0:A:h:h:h}" || exit 1
 export PATH="$PATH:/usr/sbin:/opt/homebrew/bin:/usr/local/bin"
@@ -7,13 +7,13 @@ log=$PWD/logs/server.log
 
 export PORT=${PORT:-$(sed -nE 's/^const PORT = .*\|\| ([0-9]+);.*/\1/p' server.js)}
 url="http://localhost:$PORT/"
-ready() { [[ "$(curl -s -m 1 --noproxy '*' "$url")" == *"<title>Potterrun</title>"* ]] }
+ready() { [[ "$(curl -s -m 1 --noproxy '*' "$url")" == *"<title>Spellbound Dash"* ]] }
 taken() { lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null }
 
 own=
 if ! taken; then
   if ! command -v node >/dev/null; then
-    echo "Potter-Run memerlukan Node.js. Pasang versi LTS dari https://nodejs.org, lalu coba lagi." >&2
+    echo "Spellbound Dash memerlukan Node.js. Pasang versi LTS dari https://nodejs.org, lalu coba lagi." >&2
     exit 1
   fi
   mkdir -p "${log:h}"

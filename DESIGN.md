@@ -6,20 +6,21 @@ Dials: ENERGY 3, RHYTHM 2, MOTION 3.
 
 | Decision | Reason |
 | --- | --- |
-| Hanging house banners for the start, practice and results panels and the star counters | One motif taken from the castle itself, so the interface belongs to the world |
+| Hanging cloth banners for the start, practice and results panels and the star counters | One motif taken from the castle itself, so the interface belongs to the world |
 | Crimson, gold, midnight blue; emerald only for the main button and for magic | The brief's palette; one accent tells the parent where to press |
 | Grenze Gotisch for titles and numbers, Grenze for reading | A matched pair that mixes blackletter and roman: storybook character, still legible |
 | Large numbers, few words, one banner with an arrow on the side to move to | The player cannot read yet, so the position and the arrow say it too |
 | The banner hangs between the mirror and the horizon | It never covers the wizard, the obstacle or the dragon |
 | A bar with a castle at its end | A small child asks how long it takes; this answers without numbers |
-| The run ends at the lit gate of Hogwarts, and the wizard turns to wave | The goal is a place he knows, not a score |
-| Hogwarts in warm sandstone under blue-green slate, with every window lit | It is the only warm thing in a blue night, so it looks like home |
+| The run ends at the lit gate of Kastil Awan, and the wizard turns to wave | The goal is a place he knows, not a score |
+| The castle in warm sandstone under blue-green slate, with every window lit | It is the only warm thing in a blue night, so it looks like home |
 | The great tower stands exactly above the road | He runs straight towards it, and it still rises behind him when he waves |
 | The same castle stands far off beside every star bridge | He sees where he is going long before he arrives |
 | The mirror draws aside for the last stretch | It hung in front of the tower, and the dragon is no longer a danger there |
 | At the finish first the whole castle, then the wizard close by | The arrival is the reward; the wave is for him |
 | The castle icon is drawn in its own colours with the same three towers | He can match the picture on the bar with the building ahead |
 | On the public website the ElevenLabs key is not asked for | A visitor has none, the recordings are there, and nobody should type a secret into an unfamiliar page |
+| One quiet line under the buttons credits elevenlabs.io, and the page title does too | The recordings come from its free plan, which asks for the credit; only the parent reads it |
 | A waving wand while the voice is recorded | The wait happens once and belongs to the story |
 | A pale silver dragon with dark wings, a spiked crown and broken chains | Modelled after his toy dragon; pale stands out in the dark mirror |
 | Large amber eyes, a curious look afterwards, and no wounds or blood | Thrilling for a four-year-old, not frightening |
@@ -28,6 +29,10 @@ Dials: ENERGY 3, RHYTHM 2, MOTION 3.
 | After a defeat he lands on feet and wings instead of hovering | Weight makes the ending count, and then he only sits there breathing smoke |
 | The dragon appears in a gold mirror at the top | It chases from behind, where the camera cannot see it |
 | The wizard is the boy himself: tan skin, short black hair swept up in front and faded at the sides, no glasses | He should recognise himself from behind, in the mirror and on the progress bar |
+| He wears a midnight robe with violet lining, a knitted turquoise scarf and a moon pin | An outfit of the game's own, not a school uniform from a film; turquoise stands out on the red carpet |
+| The second wizard's scarf is orange | Two children tell their wizards apart by one colour |
+| The treasure is a sun gem with slowly turning rays, Permata Surya | It reads as precious from far away, and it cannot be mistaken for a star |
+| The shield is called Perisai Cermin, mirror shield | The name says what it does: it throws the fire back |
 | His face carries a little warm light of its own | The corridor is lit in night blue, which would turn his skin grey |
 | Hearts in crimson, not shields | A child knows what losing a heart means without reading |
 | Everything a spell can break glows; stone and wood do not | He can tell what to aim at from the picture alone |

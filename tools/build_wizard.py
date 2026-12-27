@@ -23,8 +23,8 @@ rnd = random.Random(7)
 
 SKIN, SKIN_WARM, SKIN_DEEP = 0xD09365, 0xD98663, 0xAF6E45
 HAIR, HAIR_LIGHT = 0x141118, 0x2A2531
-ROBE, ROBE_DARK, LINING = 0x23285A, 0x1A1E46, 0xA81C30
-RED, GOLD, CREAM = 0xB01F33, 0xF0B13C, 0xF6EFE2
+ROBE, ROBE_DARK, LINING = 0x23285A, 0x1A1E46, 0x7A4BB5
+TEAL, TEAL_LIGHT, GOLD, CREAM = 0x1FA0B4, 0x35B9C8, 0xF0B13C, 0xF6EFE2
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -328,15 +328,16 @@ def panel(mat, rows, color, lift):                  # rows of (y, left x, right 
 
 
 panel('cloth', [(0.80, -0.012, 0.012), (0.90, -0.05, 0.05), (1.02, -0.085, 0.085), (1.12, -0.11, 0.11), (1.20, -0.12, 0.12)], CREAM, 0.006)
-panel('cloth', [(0.835, -0.006, 0.006), (0.88, -0.034, 0.034), (1.12, -0.022, 0.022), (1.20, -0.03, 0.03)], RED, 0.016)
-for y in (0.93, 1.01, 1.09):
-    panel('cloth', [(y, -0.030, 0.030), (y + 0.022, -0.028, 0.028)], GOLD, 0.019)
+for y in (0.90, 0.99, 1.08):                         # shirt buttons
+    blob('torso', 'gloss', (0, y, front(0, y) - 0.010), (0.014, 0.014, 0.008), GOLD, 1, 10, 7)
 for s in (-1, 1):                                   # lapels in the lining colour
     tube('torso', 'cloth', [(s * x, y, front(x, y) - 0.010) for x, y in ((0.010, 0.79), (0.055, 0.90), (0.092, 1.02), (0.120, 1.14), (0.125, 1.21))], [0.016, 0.022, 0.024, 0.022], LINING, 8, 12, flat=0.6, up=[0, 0, -1])
 tube('torso', 'cloth', [(0, y, front(0, y) - 0.004) for y in (0.51, 0.60, 0.69)], [0.010, 0.010], ROBE_DARK, 6, 8)
-# star clasp badge on the chest
-blob('torso', 'gloss', (-0.17, 0.985, front(0.17, 0.985) - 0.006), (0.040, 0.046, 0.012), GOLD, 0.8, 14, 9, r=(0, 0.45, 0))
-blob('torso', 'cloth', (-0.17, 0.985, front(0.17, 0.985) - 0.016), (0.025, 0.030, 0.008), LINING, 0.8, 12, 8, r=(0, 0.45, 0))
+# a crescent moon pinned to the robe
+for k in range(9):
+    q = math.radians(50 + 260 * k / 8)
+    x, y, r = -0.17 + 0.030 * math.cos(q), 0.985 + 0.034 * math.sin(q), 0.006 + 0.009 * math.sin(math.pi * k / 8)
+    blob('torso', 'gloss', (x, y, front(x, y) - 0.008), (r * 1.1, r * 1.1, 0.008), GOLD, 1, 10, 7, r=(0, 0.45, 0))
 # belt
 a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
 belt = np.stack([np.cos(a) * 0.378, np.full_like(a, 0.735), np.sin(a) * 0.302], -1)
@@ -344,7 +345,7 @@ prof = [(-0.012, -0.040), (0.010, -0.038), (0.014, 0), (0.010, 0.038), (-0.012, 
 add('torso', 'gloss', np.concatenate([belt * [1 + r / 0.35, 1, 1 + r / 0.35] + [0, y, 0] for r, y in prof]), grid_faces(5, 40), 0x5B3420)
 blob('torso', 'gloss', (0, 0.735, -0.318), (0.062, 0.052, 0.018), GOLD, 0.35, 16, 11)
 blob('torso', 'gloss', (0, 0.735, -0.330), (0.036, 0.028, 0.012), 0x5B3420, 0.35, 12, 9)
-# neck and striped scarf
+# neck and knitted scarf, in two shades of one colour
 lathe('torso', 'skin', [(0.13, 1.20), (0.12, 1.30), (0.12, 1.40)], SKIN, 16)
 SCARF = 72
 ring_v, ring_c = [], []
@@ -356,7 +357,7 @@ for i in range(SCARF):
         fold = 1 + 0.06 * math.sin(3 * q + 2 * t)
         r = 0.225 + math.cos(q) * 0.098 * fold
         ring_v.append((math.cos(t) * r, 1.255 + math.sin(q) * 0.105 * fold - 0.022 * math.sin(-t), math.sin(t) * r * 0.96))
-        ring_c.append(lin(GOLD if stripe else RED))
+        ring_c.append(lin(TEAL_LIGHT if stripe else TEAL))
 ring_f = [(i * 10 + k, i * 10 + (k + 1) % 10, ((i + 1) % SCARF) * 10 + (k + 1) % 10, ((i + 1) % SCARF) * 10 + k) for i in range(SCARF) for k in range(10)]
 add('torso', 'cloth', ring_v, ring_f, np.array(ring_c))
 
@@ -364,7 +365,7 @@ for side, s in (('L', -1), ('R', 1)):
     hip, knee, shoulder, elbow = ('%s%s' % (n, side) for n in ('hip', 'knee', 'shoulder', 'elbow'))
     lathe(hip, 'cloth', [(0.02, 0.06), (0.11, 0.05), (0.14, 0), (0.135, -0.12), (0.118, -0.27), (0.02, -0.33)], 0x3A3F5C, 16)
     lathe(knee, 'cloth', [(0.02, 0.05), (0.115, 0.02), (0.118, -0.05), (0.104, -0.16)], 0x3A3F5C, 16)
-    lathe(knee, 'cloth', [(0.10, -0.115), (0.122, -0.12), (0.124, -0.155), (0.12, -0.19), (0.10, -0.195)], RED, 16)
+    lathe(knee, 'cloth', [(0.10, -0.115), (0.122, -0.12), (0.124, -0.155), (0.12, -0.19), (0.10, -0.195)], TEAL, 16)
     lathe(knee, 'cloth', [(0.125, -0.145), (0.127, -0.155), (0.125, -0.165)], GOLD, 16)
     blob(knee, 'gloss', (0, -0.228, -0.055), (0.112, 0.085, 0.190), 0x6B3D22, 0.75, 18, 12)
     blob(knee, 'gloss', (0, -0.295, -0.058), (0.122, 0.026, 0.202), 0x2B1A12, 0.5, 18, 9)
