@@ -19,6 +19,7 @@ Dials: ENERGY 3, RHYTHM 2, MOTION 3.
 | The mirror draws aside for the last stretch | It hung in front of the tower, and the dragon is no longer a danger there |
 | At the finish first the whole castle, then the wizard close by | The arrival is the reward; the wave is for him |
 | The castle icon is drawn in its own colours with the same three towers | He can match the picture on the bar with the building ahead |
+| On the public website the ElevenLabs key is not asked for | A visitor has none, the recordings are there, and nobody should type a secret into an unfamiliar page |
 | A waving wand while the voice is recorded | The wait happens once and belongs to the story |
 | A pale silver dragon with dark wings, a spiked crown and broken chains | Modelled after his toy dragon; pale stands out in the dark mirror |
 | Large amber eyes, a curious look afterwards, and no wounds or blood | Thrilling for a four-year-old, not frightening |

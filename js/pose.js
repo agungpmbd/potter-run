@@ -28,7 +28,9 @@ export class Tracker {
     this.stop();
     this.names = names;
     this.count = count;
-    if (!navigator.mediaDevices?.getUserMedia) throw new CameraError('Browser ini tidak bisa memakai kamera. Buka permainan di http://localhost:4280 dengan Chrome.');
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new CameraError(`Browser ini tidak bisa memakai kamera. ${isSecureContext ? 'Buka halaman ini dengan Google Chrome.' : 'Buka permainan di http://localhost:4280 dengan Chrome.'}`);
+    }
     const want = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 30 } };
     if (deviceId) want.deviceId = { exact: deviceId }; else want.facingMode = 'user';
     try {

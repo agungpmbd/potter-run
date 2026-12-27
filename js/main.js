@@ -15,6 +15,9 @@ import { loadCastle } from './world.js';
 const $ = (id) => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// On the public website nobody is asked for an ElevenLabs key: visitors play with the recordings.
+const AT_HOME = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
 /* ---------- saved settings ---------- */
 
 const STORE = 'potterrun.v1';
@@ -32,6 +35,11 @@ try {
   delete saved.friendly; // runs can be lost now, unless the calm mode is switched on
   Object.assign(settings, saved, { v: 5, sens: { ...settings.sens, ...saved.sens } });
 } catch { /* unreadable settings: start fresh */ }
+if (!AT_HOME) {
+  settings.key = '';
+  $('key-field').hidden = true;
+  $('music').querySelector('[value=eleven]').remove();
+}
 function save() {
   const { key, ...rest } = settings;
   try { localStorage.setItem(STORE, JSON.stringify(settings.keepKey ? settings : { ...rest, key: '' })); } catch { /* private window */ }

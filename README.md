@@ -16,7 +16,9 @@ In the practice picture the camera image is blacked out, so only the skeleton sh
 
 ## Play
 
-You need a laptop with a webcam, Google Chrome and [Node.js](https://nodejs.org) 18 or newer. Get the game with
+**In the browser:** open <https://agungpmbd.github.io/potter-run/> in Google Chrome on a laptop with a webcam and allow the camera. Nothing has to be installed. The first visit downloads a few dozen megabytes. The camera has not been tried on phones yet.
+
+**On your own laptop**, also without internet, you need a laptop with a webcam, Google Chrome and [Node.js](https://nodejs.org) 18 or newer. Get the game with
 
 ```bash
 git clone https://github.com/agungpmbd/potter-run.git
@@ -175,7 +177,9 @@ Add `-- some-folder` at the end to get preview pictures too. The cape, robe skir
 
 ## Privacy
 
-Camera pictures are processed on the laptop and never saved or sent. The server only answers this computer, and it forbids the page from contacting anything except ElevenLabs, which also blocks the usage logging built into MediaPipe. Without an ElevenLabs key nothing is sent anywhere. With one, the lines with the names, or all lines for another voice, are sent to ElevenLabs. Voices marked "(online)" in Settings are sent to the browser maker; the default choice is a voice on the computer. The key is stored only if you tick **Ingat key ini di laptop**.
+Camera pictures are processed on the laptop and never saved or sent. MediaPipe has usage logging built in, which `js/no-logging.js` blocks. The server only answers this computer, and also forbids the page from contacting anything except ElevenLabs. Without an ElevenLabs key nothing is sent anywhere. With one, the lines with the names, or all lines for another voice, are sent to ElevenLabs. Voices marked "(online)" in Settings are sent to the browser maker; the default choice is a voice on the computer. The key is stored only if you tick **Ingat key ini di laptop**.
+
+The version on GitHub Pages works the same way and does not ask for an ElevenLabs key. GitHub, which hosts it, sees that the page is visited, as with every website.
 
 ## Files
 
@@ -189,6 +193,7 @@ Camera pictures are processed on the laptop and never saved or sent. The server 
 | `js/motion.js` | Body landmarks to run, jump, duck, step, cast, crossed arms and flapping |
 | `js/practice.js` | The six movements before the run: order, ticks and patience |
 | `js/pose.js`, `js/pose-worker.js` | Webcam and MediaPipe Pose |
+| `js/no-logging.js` | Keeps MediaPipe from reporting to Google |
 | `js/world.js`, `props.js`, `wizard.js`, `dragon.js`, `particles.js` | 3D models |
 | `assets/models/`, `tools/build_*.py`, `tools/blender_kit.py` | The boy wizard, the dragon and Hogwarts, and the Blender scripts that make them |
 | `assets/audio/`, `tools/generate-audio.mjs` | Recordings and music, and the script that makes missing ones |
@@ -202,6 +207,10 @@ Camera pictures are processed on the laptop and never saved or sent. The server 
 Change what Kak Sihir says in `js/lines.js`, then run `tools/generate-audio.mjs`. Speeds and the distance to the castle are in `PACES` at the top of `js/game.js`.
 
 Run the motion and sound tests with `npm test`. `tests/autoplay.js` lets the game play itself in the browser console.
+
+## The website
+
+GitHub Pages publishes the `main` branch as it is, so every push changes the public game within minutes. `.nojekyll` tells it to leave the files alone. Off `localhost`, `js/main.js` hides the ElevenLabs key.
 
 ## Contributing
 

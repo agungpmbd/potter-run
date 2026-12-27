@@ -1,4 +1,5 @@
 // Runs MediaPipe Pose away from the main thread, so tracking never stalls the picture.
+import './no-logging.js';
 import { FilesetResolver, PoseLandmarker } from '../vendor/mediapipe/vision_bundle.mjs';
 
 let landmarker = null, model = 'full', people = 1, cost = 0, frames = 0, switching = false;
