@@ -8,7 +8,7 @@ export const PLAYER_COLORS = ['#ffc65a', '#4fe0a4'];
 export class CameraError extends Error {}
 
 const CAMERA_HELP = {
-  NotAllowedError: 'Chrome belum boleh memakai kamera. Klik ikon kamera di kolom alamat, pilih Izinkan, lalu coba lagi. Di Mac, periksa juga System Settings, Privacy & Security, Camera.',
+  NotAllowedError: 'Browser belum boleh memakai kamera. Buka ikon kamera di kolom alamat, pilih Izinkan, lalu coba lagi. Di Mac, periksa juga System Settings, Privacy & Security, Camera. Di iPad, periksa Camera di Settings untuk browser ini.',
   NotFoundError: 'Kamera tidak ditemukan. Pasang kamera atau buka layar laptop, lalu coba lagi.',
   NotReadableError: 'Kamera sedang dipakai aplikasi lain. Tutup FaceTime, Zoom, atau sejenisnya, lalu coba lagi.',
   OverconstrainedError: 'Kamera yang dipilih sudah tidak ada. Pilih yang lain di Pengaturan untuk Ayah.',
@@ -29,7 +29,7 @@ export class Tracker {
     this.names = names;
     this.count = count;
     if (!navigator.mediaDevices?.getUserMedia) {
-      throw new CameraError(`Browser ini tidak bisa memakai kamera. ${isSecureContext ? 'Buka halaman ini dengan Google Chrome.' : 'Buka permainan di http://localhost:4280 dengan Chrome.'}`);
+      throw new CameraError(`Browser ini tidak bisa memakai kamera. ${isSecureContext ? 'Buka halaman ini dengan Chrome atau Safari versi terbaru.' : 'Buka permainan di http://localhost:4280 dengan Chrome.'}`);
     }
     const want = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 30 } };
     if (deviceId) want.deviceId = { exact: deviceId }; else want.facingMode = 'user';

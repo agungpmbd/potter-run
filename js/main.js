@@ -245,7 +245,7 @@ async function startCamera() {
   badge();
   release();
   show('ready');
-  $('ready-status').textContent = 'Menyalakan kamera. Kalau Chrome bertanya, pilih Izinkan.';
+  $('ready-status').textContent = 'Menyalakan kamera. Kalau browser bertanya, pilih Izinkan.';
   $('cam-note').textContent = '';
   $('skip').disabled = $('practice').disabled = true;
   showSteps();
@@ -622,7 +622,7 @@ function stepReadings() {
 $('check-camera').addEventListener('click', async () => {
   const status = $('check-status');
   $('check-camera').disabled = checking = true;
-  status.textContent = 'Menyalakan kamera. Kalau Chrome bertanya, pilih Izinkan.';
+  status.textContent = 'Menyalakan kamera. Kalau browser bertanya, pilih Izinkan.';
   try {
     await tracker.start({ count: settings.count, sens: settings.sens, deviceId: settings.camera, names: names() });
     if ($('settings').open) { status.textContent = 'Mundur sampai kepala dan lutut terlihat, lalu coba setiap gerakan.'; fillCameras(); } else stopCheck();

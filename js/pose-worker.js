@@ -15,6 +15,9 @@ async function create(delegate) {
   const files = await FilesetResolver.forVisionTasks(WASM, true);
   return PoseLandmarker.createFromOptions(files, {
     baseOptions: { modelAssetPath: new URL(`../vendor/models/pose_landmarker_${model}.task`, import.meta.url).href, delegate },
+    // MediaPipe picks a canvas by the browser's name. It takes Chrome on an iPad for an old Safari and
+    // asks for a page, which a worker does not have. So it gets one from us.
+    canvas: new OffscreenCanvas(1, 1),
     runningMode: 'VIDEO',
     numPoses: people,
     minPoseDetectionConfidence: 0.5,

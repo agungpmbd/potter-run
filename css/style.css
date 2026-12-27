@@ -297,8 +297,8 @@ body:not([data-screen="loading"]) #loading { display: none; }
 
 /* ---------- dialogs ---------- */
 
-dialog { width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow-y: auto; padding: 1.8rem 2rem; border: 0.3rem solid var(--gold); border-radius: 8px; background: var(--night); color: var(--cream); }
-dialog[open] { display: grid; gap: 0.8rem; }
+dialog { width: min(30rem, calc(100vw - 1.5rem)); height: fit-content; max-height: calc(100dvh - 1.5rem); overflow-y: auto; padding: 1.8rem 2rem; border: 0.3rem solid var(--gold); border-radius: 8px; background: var(--night); color: var(--cream); }
+dialog[open] { display: grid; align-content: start; gap: 0.8rem; }
 dialog::backdrop { background: rgb(6 9 26 / 0.62); }
 #settings { width: min(86rem, calc(100vw - 1.5rem)); }
 .columns { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 1rem 2.2rem; }
