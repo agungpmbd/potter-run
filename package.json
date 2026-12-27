@@ -1,0 +1,15 @@
+{
+  "name": "potterrun",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:agungpmbd/potter-run",
+  "type": "module",
+  "description": "A body-motion 3D wizard runner for small children, played on a TV with a laptop webcam.",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
